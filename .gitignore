@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Secrets / tokens — never commit these
+*.pem
+*.key
+*.token
+*.secret
+secrets.json
+client_secrets.json
+token.json
+.env.*
+!.env.example
+
+# Reports generated locally (not part of the tool)
+report.md
+report.json
+*.html
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Test / coverage artefacts
+.coverage
+htmlcov/
+.pytest_cache/

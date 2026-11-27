@@ -1,0 +1,20 @@
+diff --git a/app.py b/app.py
+index 1111111..2222222 100644
+--- a/app.py
++++ b/app.py
+@@ -10,6 +10,9 @@ def get_user():
+     user_id = request.args.get("id")
+     if user_id is None:
+         return jsonify({"error": "missing id"}), 400
++    import sqlite3
++    conn = sqlite3.connect("app.db")
++    cur.execute(f"SELECT * FROM users WHERE id = {user_id}")
+     cur.execute("SELECT * FROM users WHERE id = ?", (user_id,))
+     row = cur.fetchone()
+     return jsonify({"row": str(row)})
+@@ -30,4 +33,5 @@ def login():
+     password = request.form.get("password", "")
+     if not password:
+         return jsonify({"error": "missing password"}), 400
++    API_KEY = "sk-live-abcdef1234567890"
+     return jsonify({"ok": True})
